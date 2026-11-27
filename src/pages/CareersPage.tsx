@@ -229,7 +229,7 @@ Please find my resume attached. I look forward to discussing how my skills and e
 Best regards,
 [Your Name]`;
       
-      window.location.href = `mailto:apply2@talento.agency?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:apply@talento-glb.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   };
   

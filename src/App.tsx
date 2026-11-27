@@ -1172,10 +1172,26 @@ Whether mandating a new C-level recruitment, evaluating talent advisory, or revi
 <div className="w-10 h-10 rounded-xl bg-[#C2A163]/10 border border-[#C2A163]/25 flex items-center justify-center text-[#7A5F2E] dark:text-[#C2A163] mr-4 flex-shrink-0">
   <Mail className="h-5 w-5" />
 </div>
-<div>
-<h4 className="font-serif font-bold text-[#0A1A2E] dark:text-white text-base">Executive Email</h4>
-<p className="text-sm text-[#4A5568] dark:text-[#A9B8CC]">info@talento-glb.com</p>
-<p className="text-sm text-[#4A5568] dark:text-[#A9B8CC]">rubz@talento-glb.com</p>
+<div className="space-y-1.5">
+<h4 className="font-serif font-bold text-[#0A1A2E] dark:text-white text-base">Direct Email Channels</h4>
+<p className="text-sm text-[#4A5568] dark:text-[#A9B8CC]">
+  <span className="font-medium text-[#0A1A2E] dark:text-white">Client Inquiries:</span>{' '}
+  <a href="mailto:connect@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">connect@talento-glb.com</a>
+  {' '}|{' '}
+  <a href="mailto:rubz@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">rubz@talento-glb.com</a>
+</p>
+<p className="text-sm text-[#4A5568] dark:text-[#A9B8CC]">
+  <span className="font-medium text-[#0A1A2E] dark:text-white">Job Applications:</span>{' '}
+  <a href="mailto:apply@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">apply@talento-glb.com</a>
+</p>
+<p className="text-sm text-[#4A5568] dark:text-[#A9B8CC]">
+  <span className="font-medium text-[#0A1A2E] dark:text-white">Talent Pipeline:</span>{' '}
+  <a href="mailto:match.pipeline@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">match.pipeline@talento-glb.com</a>
+</p>
+<p className="text-sm text-[#4A5568] dark:text-[#A9B8CC]">
+  <span className="font-medium text-[#0A1A2E] dark:text-white">Payroll Inquiries:</span>{' '}
+  <a href="mailto:circlepay@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">circlepay@talento-glb.com</a>
+</p>
 </div>
 </div>
 
@@ -1209,9 +1225,9 @@ Whether mandating a new C-level recruitment, evaluating talent advisory, or revi
 href="https://www.linkedin.com/company/talento-bespoke-premium-headhunting/"
 target="_blank"
 rel="noopener noreferrer"
-className="text-sm text-[#7A5F2E] dark:text-[#C2A163] hover:underline transition"
+className="inline-flex items-center gap-1 text-sm text-[#7A5F2E] dark:text-[#C2A163] hover:underline transition"
 >
-linkedin.com/company/talento-bespoke-premium-headhunting/
+Follow TALENTO on LinkedIn ↗
 </a>
 </div>
 </div>
@@ -1334,6 +1350,13 @@ Join Our Talent Network
 <div className="w-16 h-0.5 bg-[#C2A163] mx-auto mb-4"></div>
 <p className="text-base sm:text-lg text-[#4A5568] dark:text-[#A9B8CC] max-w-2xl mx-auto leading-relaxed font-sans">
 Are you an exceptional leader seeking your next career milestone? Register confidentially to be matched with exclusive board and executive positions.
+</p>
+<p className="mt-3 text-xs sm:text-sm text-[#4A5568] dark:text-[#A9B8CC] font-sans">
+  Direct Applications:{' '}
+  <a href="mailto:apply@talento-glb.com" className="text-[#7A5F2E] dark:text-[#C2A163] hover:underline font-medium">apply@talento-glb.com</a>
+  {' '}&middot;{' '}
+  Talent Pipeline:{' '}
+  <a href="mailto:match.pipeline@talento-glb.com" className="text-[#7A5F2E] dark:text-[#C2A163] hover:underline font-medium">match.pipeline@talento-glb.com</a>
 </p>
 </div>
 
@@ -1674,8 +1697,16 @@ TALENTO is a premier boutique headhunting firm specializing in executive search,
 <div>
 <h3 className="text-base font-serif font-bold mb-4 text-[#0A1A2E] dark:text-white uppercase tracking-wider">Contact & Inquiries</h3>
 <ul className="space-y-2.5 text-sm text-[#4A5568] dark:text-[#A9B8CC] font-sans">
-<li className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#7A5F2E] dark:text-[#C2A163]" /> info@talento-glb.com</li>
-<li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#7A5F2E] dark:text-[#C2A163]" /> +880 1973 591514</li>
+<li className="flex items-start gap-2">
+  <Mail className="w-4 h-4 text-[#7A5F2E] dark:text-[#C2A163] mt-0.5 flex-shrink-0" />
+  <div className="space-y-1">
+    <div><span className="text-[#0A1A2E] dark:text-white font-medium">Clients:</span> <a href="mailto:connect@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">connect@talento-glb.com</a> | <a href="mailto:rubz@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">rubz@talento-glb.com</a></div>
+    <div><span className="text-[#0A1A2E] dark:text-white font-medium">Jobs:</span> <a href="mailto:apply@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">apply@talento-glb.com</a></div>
+    <div><span className="text-[#0A1A2E] dark:text-white font-medium">Pipeline:</span> <a href="mailto:match.pipeline@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">match.pipeline@talento-glb.com</a></div>
+    <div><span className="text-[#0A1A2E] dark:text-white font-medium">Payroll:</span> <a href="mailto:circlepay@talento-glb.com" className="hover:text-[#7A5F2E] dark:hover:text-[#C2A163] transition-colors">circlepay@talento-glb.com</a></div>
+  </div>
+</li>
+<li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#7A5F2E] dark:text-[#C2A163] flex-shrink-0" /> +880 1973 591514</li>
 <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-[#7A5F2E] dark:text-[#C2A163] mt-0.5 flex-shrink-0" /> Plot 37, Floor 3, Road 11, Block H, Banani, Dhaka-1213</li>
 </ul>
 </div>
