@@ -35,6 +35,7 @@ import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { NewsletterSection } from './components/NewsletterSection';
 import ThemeToggle from './components/ThemeToggle'; // Fixed import
 import HeroVisual from './components/HeroVisual';
+import { HeroBackgroundVideo } from './components/HeroBackgroundVideo';
 import type { CandidateApplication, ContactForm, AuthUser, UserProfile } from './lib/supabase';
 
 const HOME_FAQS = [
@@ -92,7 +93,15 @@ useEffect(() => {
   return () => window.removeEventListener('popstate', onPop);
 }, []);
 const [isMenuOpen, setIsMenuOpen] = useState(false);
+const [isScrolled, setIsScrolled] = useState(false);
 const [user, setUser] = useState<AuthUser | null>(null);
+
+useEffect(() => {
+  const onScroll = () => setIsScrolled(window.scrollY > 36);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  return () => window.removeEventListener('scroll', onScroll);
+}, []);
 const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
 const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 const [initialDashboardEditMode, setInitialDashboardEditMode] = useState(false);
@@ -334,7 +343,13 @@ setTimeout(() => document.querySelector(h)?.scrollIntoView(), 50);
 }}
 className="min-h-screen bg-[#F7F4EC] dark:bg-[#08162A] text-[#4A5568] dark:text-[#A9B8CC] transition-colors duration-200">
 {/* Navigation */}
-<nav className="bg-[#F7F4EC]/95 dark:bg-[#08162A]/90 backdrop-blur-md shadow-sm fixed w-full z-50 transition-colors duration-200 border-b border-[#B9C2CE]/30 dark:border-[#1B3047]">
+<nav
+  className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+    isScrolled || currentView !== 'home' || isMenuOpen
+      ? 'bg-[#F7F4EC]/92 dark:bg-[#08162A]/90 backdrop-blur-md shadow-sm border-b border-[#B9C2CE]/30 dark:border-[#1B3047]'
+      : 'bg-[#F7F4EC]/25 dark:bg-[#08162A]/25 backdrop-blur-[3px] border-b border-black/5 dark:border-white/10'
+  }`}
+>
 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div className="flex justify-between items-center h-20 lg:h-22">
 <div className="flex items-center">
@@ -596,8 +611,11 @@ Sign In
 <>
 <section
 id="home"
-className="relative bg-[#F7F4EC] dark:bg-[#08162A] text-[#0A1A2E] dark:text-white pt-24 pb-16 md:pt-32 md:pb-12 lg:py-24 lg:min-h-screen overflow-hidden transition-colors duration-200 flex items-center"
+className="relative bg-[#F7F4EC] dark:bg-[#08162A] text-[#0A1A2E] dark:text-white pt-24 pb-16 md:pt-32 md:pb-12 lg:py-24 min-h-[100svh] lg:min-h-screen overflow-hidden transition-colors duration-200 flex items-center"
 >
+{/* Fast-loading dual-video Hero & Header Background (Play-1 -> Play-2 -> Loop) */}
+<HeroBackgroundVideo />
+
 {/* Ambient subtle glow pattern */}
 <div className="absolute inset-0 opacity-25 pointer-events-none">
 <div className="absolute top-0 left-0 w-96 h-96 bg-[#C2A163]/12 rounded-full filter blur-3xl animate-light-slow"></div>
@@ -625,21 +643,21 @@ className="relative bg-[#F7F4EC] dark:bg-[#08162A] text-[#0A1A2E] dark:text-whit
 <div className="w-full lg:w-1/2 flex flex-col justify-center text-center lg:text-left mb-6 lg:mb-0">
 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-serif font-bold text-[#0A1A2E] dark:text-white mt-4 sm:mt-6 lg:mt-8 mb-4 sm:mb-6 tracking-tight leading-[1.12]">
   Scale your team with{' '}
-  <span className="text-[#7A5F2E] dark:text-[#C2A163] italic font-normal">high quality, vetted</span>{' '}
+  <span className="text-[#6E521F] dark:text-[#ECCB82] italic font-normal">high quality, vetted</span>{' '}
   professionals
 </h1>
 
-<p className="text-base sm:text-lg text-[#4A5568] dark:text-[#A9B8CC] mb-8 sm:mb-10 max-w-2xl lg:max-w-xl mx-auto lg:mx-0 leading-relaxed font-sans font-normal">
+<p className="text-base sm:text-lg text-[#0A1A2E]/90 dark:text-slate-100 mb-8 sm:mb-10 max-w-2xl lg:max-w-xl mx-auto lg:mx-0 leading-relaxed font-sans font-medium">
   From dynamic start-ups to multinational enterprises, exceptional leadership is the catalyst for enduring growth.{' '}
-  <strong className="font-semibold text-[#7A5F2E] dark:text-[#C2A163]">TALENTO</strong> delivers rigorous, confidential talent acquisition tailored to executive demand.
+  <strong className="font-bold text-[#6E521F] dark:text-[#ECCB82]">TALENTO</strong> delivers rigorous, confidential talent acquisition tailored to executive demand.
 </p>
 
 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8 lg:mb-10 w-full sm:w-auto">
 <button
 onClick={() => window.open('https://job.talento-glb.com/', '_blank')}
-className="group relative overflow-hidden bg-[#C2A163] hover:bg-[#A8874F] active:scale-95 text-[#08162A] px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl font-sans"
+className="group relative overflow-hidden bg-[#D4B36A] hover:bg-[#C2A163] active:scale-95 text-[#08162A] px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl font-sans"
 >
-<span className="relative z-10 flex items-center font-medium">
+<span className="relative z-10 flex items-center font-semibold">
 <Search className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
 Explore Careers
 </span>
@@ -648,9 +666,9 @@ Explore Careers
 href="https://calendly.com/talentoagency2/30min"
 target="_blank"
 rel="noopener noreferrer"
-className="group relative overflow-hidden border-2 border-[#7A5F2E] dark:border-[#C2A163] hover:bg-[#C2A163]/10 active:scale-95 text-[#7A5F2E] dark:text-[#C2A163] px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center shadow-sm font-sans"
+className="group relative overflow-hidden border-2 border-[#6E521F] dark:border-[#ECCB82] bg-white/80 dark:bg-[#08162A]/70 backdrop-blur-sm hover:bg-white dark:hover:bg-[#08162A]/90 active:scale-95 text-[#0A1A2E] dark:text-[#F5DBA0] px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center shadow-md font-sans"
 >
-<span className="relative z-10 flex items-center font-medium">
+<span className="relative z-10 flex items-center font-semibold">
 Schedule a Consultation
 <svg className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -660,18 +678,18 @@ Schedule a Consultation
 </div>
 
 {/* Stats bar - responsive with PDF editorial numbers */}
-<div className="grid grid-cols-3 gap-2 sm:gap-6 max-w-md mx-auto lg:mx-0 pt-6 border-t border-[#B9C2CE]/40 dark:border-[#1B3047]">
+<div className="grid grid-cols-3 gap-2 sm:gap-6 max-w-md mx-auto lg:mx-0 pt-6 border-t border-[#0A1A2E]/20 dark:border-white/25">
 <div className="text-center lg:text-left">
-<div className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#7A5F2E] dark:text-[#C2A163]">100+</div>
-<div className="text-xs sm:text-sm text-[#4A5568] dark:text-[#A9B8CC] font-sans mt-0.5">Placements</div>
+<div className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#6E521F] dark:text-[#ECCB82]">100+</div>
+<div className="text-xs sm:text-sm text-[#0A1A2E]/90 dark:text-slate-100 font-medium font-sans mt-0.5">Placements</div>
 </div>
-<div className="text-center lg:text-left border-x border-[#B9C2CE]/40 dark:border-[#1B3047] px-2 sm:px-4">
-<div className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#7A5F2E] dark:text-[#C2A163]">95%</div>
-<div className="text-xs sm:text-sm text-[#4A5568] dark:text-[#A9B8CC] font-sans mt-0.5">Success Rate</div>
+<div className="text-center lg:text-left border-x border-[#0A1A2E]/20 dark:border-white/25 px-2 sm:px-4">
+<div className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#6E521F] dark:text-[#ECCB82]">95%</div>
+<div className="text-xs sm:text-sm text-[#0A1A2E]/90 dark:text-slate-100 font-medium font-sans mt-0.5">Success Rate</div>
 </div>
 <div className="text-center lg:text-left">
-<div className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#7A5F2E] dark:text-[#C2A163]">15+</div>
-<div className="text-xs sm:text-sm text-[#4A5568] dark:text-[#A9B8CC] font-sans mt-0.5">Industries</div>
+<div className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#6E521F] dark:text-[#ECCB82]">15+</div>
+<div className="text-xs sm:text-sm text-[#0A1A2E]/90 dark:text-slate-100 font-medium font-sans mt-0.5">Industries</div>
 </div>
 </div>
 </div>
